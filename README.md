@@ -2,6 +2,8 @@
 
 **dIHlHIb** · [Paper](paper.pdf) · [TeX](paper.tex) · [Evidence guide](EVIDENCE.md) · [Citation](CITATION.cff)
 
+**[Moving supply](moving-supply/README.md)** extends the same 150 ps observation and 50 ps precharge clock to continuous rail motion. Sufficient limits are 0.241 mV/ps up and 0.315 down for locally absolutely continuous traces, or at most 1.50 mV between any two times at most 10 ps apart. The extension has its own storage bound and replay.
+
 ## Prior work and contribution
 
 [Steady-state verification](https://doi.org/10.7873/DATE.2013.294), [SRAM reachability under mismatch](https://mason.gmu.edu/~spudukot/Files/TCAD14.pdf) and [timing yield across voltage and temperature](https://arxiv.org/abs/2202.11941) address related questions. The [earlier column certificate](https://github.com/dIHlHIb/sram-hold-charge-certificate/tree/42059ab5d74a48a472661ff6e4058106f830a51f/capacity) treats the lumped circuit at 1 V and 27 °C. Its [companion paper](https://github.com/dIHlHIb/sram-hold-charge-certificate/tree/42059ab5d74a48a472661ff6e4058106f830a51f/paper) also studies two-tap circuits. At that same operating point the [write-cycle and device-margin study](https://github.com/dIHlHIb/sram-write-cycle-device-margins/tree/f958d9c9097e5856738df799c8d2fe1decbb8ebb) treats writing and the sensitivity of read guarantees to wider line-current intervals. Its revised lumped designs already allow 10% line widening.
@@ -31,7 +33,7 @@ Python 3.10 or newer suffices. Keep assertions enabled. The command has no exter
 
 ## Limits
 
-* The theorem assumes a continuing solution of the specified charge law. It covers repeated reads with fixed mismatch, fixed rails, fixed temperature and persistent sliding budgets. It gives no guarantee for changing supply or temperature, delay, resistance along the line, a loaded sense amplifier, writes, manufacturing yield or hardware.
+* The theorem assumes a continuing solution of the specified charge law. It covers repeated reads with fixed mismatch, fixed rails, fixed temperature and persistent sliding budgets. The [separate extension](moving-supply/README.md) covers specified supply motion. Neither result covers changing temperature, delay, resistance along the line, a loaded sense amplifier, writes, manufacturing yield or hardware.
 * The extra 10% applies to raw and joint current bounds in the line argument only. The storage law, charge, clamp, budgets and shunts remain fixed.
 * The rapid check trusts the device exports. The optional C++ calculation performs the storage enumeration. The [evidence guide](EVIDENCE.md) lists the exact Lean premises.
 
