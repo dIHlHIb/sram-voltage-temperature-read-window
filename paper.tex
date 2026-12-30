@@ -1,0 +1,161 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.93in,headheight=14pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<->cmr10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<->cmmi10}{}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{22,53,70}
+\definecolor{accent}{RGB}{0,103,102}
+\hypersetup{urlcolor=accent,linkcolor=accent,pdftitle={One read clock for a closed supply and temperature range},pdfauthor={dIHlHIb}}
+\makeatletter
+\def\ps@study{\def\@oddhead{\small\color{ink}6T SRAM \quad / \quad Charge certificates\hfil dIHlHIb}%
+  \def\@oddfoot{\small\color{accent}Fixed operating conditions \quad / \quad Model result\hfil\thepage}}
+\makeatother
+\pagestyle{study}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\tagline}[1]{{\small\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\spanq}{\operatorname{span}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\repo}{https://github.com/dIHlHIb/sram-hold-charge-certificate/tree/42059ab5d74a48a472661ff6e4058106f830a51f}
+\begin{document}
+\thispagestyle{plain}
+\tagline{MODEL STUDY \quad / \quad REPEATED MULTIROW READS}
+{\Huge\bfseries\color{ink} One read clock for a closed supply\\[3pt] and temperature range\par}
+\medskip
+{\large dIHlHIb}\par
+\sect{1 \quad Prior work and question}
+\href{https://doi.org/10.7873/DATE.2013.294}{Steady-state verification across variations}
+and \href{https://mason.gmu.edu/~spudukot/Files/TCAD14.pdf}{reachability analysis of SRAM dynamics with threshold variation}
+already address circuit robustness. \href{https://arxiv.org/abs/2202.11941}{SRAM timing-yield models}
+have been compared with simulations at several voltages and temperatures.
+At 1 V and $27\,^\circ$C the \href{\repo/capacity}{earlier column certificate} covers lumped lines and the \href{\repo/paper}{related paper} also treats resistance and delay. The \href{https://github.com/dIHlHIb/sram-write-cycle-device-margins/tree/f958d9c9097e5856738df799c8d2fe1decbb8ebb}{write-cycle and margin study} covers writes and read-current widening there, including revised designs allowing 10\% wider line bounds. We keep the lumped loads and change the clamp and timing to cover a continuum of fixed settings for reads. We claim no priority or optimality.
+
+\sect{2 \quad Conditional result}
+Choose any supply $V\in[0.950,1.050]$ V and temperature $T\in[0,85]\,^\circ$C.
+Fix both and all gate offsets (within $\pm30$ mV) throughout the trace. Assume a continuing solution of the specified 45 nm charge law for 64 cells, lumped 90--110 fF loads plus drain charges, instantaneous clamp and unloaded sensing. Start within 0.25 mV at storage nodes and 3 mV on lines, word lines off. Limit absolute disturbance charge in every sliding 10 ps across phases to 0.05 fC per node and 0.10 fC per line. Drive selected word lines within 20 mV of supply from 10 ps through observation and turn them off within 4 ps after the observation interval. Precharge at $G\ge60$ mS until the next release. Both schedules assume the full protocol on page 2.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Enabled rows & Source cap per line & First observation & Minimum precharge\\
+\midrule
+1--4 & 5 mA & 150 ps & 50 ps\\
+1--8 & 10 mA & 150 ps & 50 ps\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both storage errors stay strictly below \textbf{340.001 mV} in magnitude. The intended high remains above half supply and the intended low below it. Each line stays between $V-0.30$ and $V+0.10$ V. Throughout the observation interval a line with only selected highs is above $V-0.030$ V. A single selected low suffices to put it below $V-0.070$ V. At the end of precharge each line is within 3 mV of its rail. The evaluation cap and the precharge path are separate specifications.
+
+The comparison uses 170 closed rectangles. The old 355 mV tile at 1.049 V and $85\,^\circ$C was an enclosure obstruction (page 3), with no claim of reachability.
+
+\sect{What is checked}
+Run \texttt{python3 -B check.py} for exact comparisons from saved bounds. Regeneration needs local device parameters. Lean proves conditional contact and timing implications from supplied bounds. Contact assumes a 350 mV low edge. The sharper storage result, device arithmetic, mapping to Lean, continuous argument and solution existence are outside Lean.
+\vfill
+{\small\textbf{Review disclosure.} AI systems were used heavily for the proofs, programs and text. Independent AI reviews re-derived the storage and line arguments. No human expert or journal has reviewed this work. Text under CC BY 4.0. Code and numerical results under MIT.}
+\newpage
+
+\tagline{ASSUMPTIONS}
+\sect{3 \quad Cell and dynamics}
+Use V, mA, ps, fF, fC and mS, so a mA sustained for a ps transfers one fC.
+Each of 64 cells has two cross-coupled CMOS inverters and two n-type access devices. Write $H,L$ for the nodes intended to be high and low. The inverter sources and bodies are at their respective ideal rails. Each access device has its source at the cell, drain at the line and body at ground. Bit values fix the connection order. Allow independent fixed series gate offsets in $\pm30$ mV on all 384 devices, affecting both charge and current.
+
+All devices have width $1\,\mu$m and drawn length 45 nm. Drain and source areas are respectively $1.0$ and $1.1$ times $10^{-13}$ m$^2$, with perimeters $1.3$ and $1.2\,\mu$m. Add 0.2 fF to ground per storage node. Each equipotential line has its own fixed external 90--110 fF plus all its drain charges.
+The comparison law is the real interpretation of the formulas in \texttt{src/device.h} and \texttt{src/law.hpp}, with the pinned PTM 45 nm HP parameter selection described in \texttt{EVIDENCE.md}. This is a specified mathematical law. Terminal exchange uses both limits at equality. Use actual voltages for charges. In currents allow closed convex combinations of joint device limits, with storage input errors up to $10^{-12}$ V, including on gates driven by storage. Keep each terminal tuple together.
+
+Assume continuing solutions with continuous voltages, locally absolutely continuous total node charges and charge balance almost everywhere. Sum terminal charges and shunts. Differentiate their sum to get applied current minus the sum of outward terminal currents. The gate current of each inverter belongs to the opposite storage node. Define $x=V-H$, $y=L$. Negate high-node charge and retain low-node charge, obtaining $z'=F+u$ in these signed coordinates. Here $F$ is the signed device flow and $u$ is the signed disturbance. For a line, the derivative of total charge equals controller delivery plus disturbance minus all access drain currents.
+
+Each disturbance is locally integrable. In every sliding 10 ps its absolute integral is at most 0.05 fC on each storage node or 0.10 fC on each line. Integrate the magnitude, extend by zero before the first release and carry the budgets across every transition. Correlation and arbitrary finite pulse heights are allowed. Start with word lines off, $|x|,|y|\le0.00025$ and line errors at most 0.003.
+
+\sect{4 \quad Protocol}
+At each release choose a nonempty permitted subset of distinct rows. Each selected word line is continuous in $[0,V]$, starts at zero and stays in $[V-0.020,V]$ throughout $[10,D]$, where $D\ge150$. Observe without loading at any time in $[150,D]$. All selected word lines are off by $E$, where $D<E\le D+4$. Leave all others off. During evaluation and fall use instantaneous delivery into each line with voltage $b$, drop $d=V-b$ and rating $M$ from page 1,
+\[
+ p(d)=\clip(6d,-0.060,0.060)+
+ \clip\big((M-0.060)(d-0.11)/0.04,0,M-0.060\big).
+\]
+Here $\clip(q,l,h)=\min(h,\max(l,q))$. At $E$ switch without charge injection to $G(t)d$ with bounded measurable $G(t)\ge60$ mS until the next release, at least 50 ps later. Keep all word lines off during precharge. Precharge can exceed the evaluation cap.
+\newpage
+
+\tagline{STORAGE CERTIFICATE}
+\sect{5 \quad What a retained tile means}
+Fix $V,T$ and offsets. For each disturbance let $A(t)$ be the maximum over $0\le s\le t$ of
+$\int_s^t (|u|-r)$, with $r=0.005$ for storage and $0.01$ for a line. Split a suffix into full 10 ps intervals and a remainder. This gives $0\le A\le10r$. Subtracting the running minimum from the primitive shows that $A$ is locally absolutely continuous and $A'\ge |u|-r$ almost everywhere.
+
+Use 32 normals $p$ consisting of the signed axes and $(\pm j/8,\pm(8-j)/8)$ with independent signs for $1\le j\le7$. For a constant or linearly moving level $K_p$, maintain
+\[
+             p\cdot z-|p|\cdot A\le K_p,\qquad \|p\|_1=1 .
+\]
+Here the two absolute values on the normal act componentwise. On each closed record enclose the two charges by $Z$ and the two flows by $F_{\rm box}$. For each one-ps step from levels $a$ to $b\le a$, or a stationary test with $a=b$, use
+\begin{align*}
+ \mbox{retain if}\quad &\min p\cdot Z\le a_p+0.05 &&\mbox{for every }p,\\
+ \mbox{require}\quad &\max p\cdot F_{\rm box}+0.005+a_p-b_p<0
+                 &&\mbox{if retained and }\max p\cdot Z\ge b_p .
+\end{align*}
+The first inequality is necessary for a record at or before first contact. At contact the second test applies. All records are closed and finite in number. By continuity, a sufficiently short left segment uses only records incident at the contact, so the strict negative bound applies uniformly there. Integrating contradicts arrival from inside. Check initial strictness and exclude the outside grid edges on \emph{all} retained records. This also handles a simultaneous first exit by several coordinates. The primary chart covers all word-line values whenever both drains are in the line guard.
+
+\sect{6 \quad Why the old calculation stopped}
+With nonnegative stationary levels start at a vector of zeros. If a record is already retained and its upper drift in a direction is at least $-0.005$, acceptance forces that level strictly above the upper charge projection. Increasing the lower bound to that endpoint preserves the induction for every accepted vector. At 1.049 V and $85\,^\circ$C the three saved partitions force low tile 70 after 284, 284 and 289 updates. Its top exceeds 350 mV. The replay uses exact dyadics. These are constraints on the old enclosures.
+
+For a high deviation of 45--50 mV the high gate with offsets spans 969--1034 mV. Rounding the first index to the 970 mV edge missed the low end. A containment check therefore switched to a coarser split with up to 10 mV steps. At one supply the two affected families can instead use 5 mV bins anchored at the supply. Correcting just one family still forces tile 70 after 290 or 318 updates. The full calculation on page 4 uses outward index selection and also changes the reference and the access subdivision. It makes no inference from a sampled voltage to neighboring rails.
+\newpage
+
+\tagline{CONTINUOUS PARAMETER COVER}
+\sect{7 \quad Enclosures and return}
+Form the Cartesian product of ten contiguous closed 10 mV intervals starting at 950 mV and seventeen contiguous closed $5\,^\circ$C intervals starting at $0\,^\circ$C. Use one common set of levels within each rectangle. The checker tests each boundary and each intervening open stratum by an exact representative. Membership of an axis-aligned rectangle is constant there.
+
+For each 5 mV storage tile, the normalized inverter drain and gate inputs have the form $s$ or $V-s$ with the appropriate gate offset. Cancel $V-(V-s)$ exactly. On either axis extend the first or last bin until its exterior edge covers the requested endpoint. The bins include their endpoints and overlap by the padding. Union every pair. Access-source bins cover the same physical tiles. Sweep effective gates from $-30$ mV to the upper rail plus 30 mV. Start plateau bins at the lower rail minus 50 mV. The two effective gates of a row differ by at most 60 mV, with equality retained. Sweep drains over an outward expansion of $[V-0.30,V+0.10]$. The near-rail lower bound includes every drain bin reaching 150 mV above the rounded lower edge, hence covers $b\ge V-0.11$. Reuse only complete terminal bins within one temperature band.
+
+Carry interval derivatives in three terminal voltages and temperature. Device coefficients use the entire temperature interval. The 300.15 K reference for nominal material quantities remains fixed. Threshold shift, mobility, saturation velocity, series resistance, junction potential, capacitance and leakage use the thermal formulas in the source. For instance $du_0/dT=u_0\,\mathrm{ute}/(T+273.15)$. For the smaller root of $Aq^2-Bq+C=0$ use
+\[
+ dq=(dC-q\,dB+q^2dA)/\sqrt{B^2-4AC}.
+\]
+Intersect natural ranges with center intervals plus interval gradients times displacements in all four coordinates. The terminal exchange half-box is convex after clipping and contains its chosen center. Use the hull of applicable derivatives at positive-part branches and the common junction tangent at zero. Enclose nonsmooth leakage and small-current corrections separately by intervals. Check strict diagonal dominance per access leaf before taking minima in the cold band.
+
+Integrate inverter and shunt slopes in both coordinate orders and intersect. Include the access-source charge at actual controls relative to a fixed offset. The primary reference is the grid vertex near $(80,275)$ mV with translation $(0.915,1.500)$ fC. The secondary reference uses the rails. Changing a fixed origin leaves $z'$ unchanged. At zero drive transfer every retained primary tile to the secondary chart. Choose its starting levels above all transferred upper projections. Check 16 inward one-ps steps and a stationary ready test on this subset. The primary test persists throughout. Both initial charts are checked directly, and a ready row stays ready while off.
+
+The largest retained low endpoint in volts is $6124895493223875/18014398509481984$. This dyadic lies slightly above $0.34$ and strictly below $0.340001$. The smallest tested drift slack exceeds $2.65\,10^{-7}$ mA. These facts use outward arithmetic and the checked records. A heuristic only proposes levels.
+\newpage
+
+\tagline{LINE COMPARISON}
+\sect{8 \quad Current and endpoint costs}
+For evaluation use as reference $h(b)$ the external charge, each unselected drain at its stored rail with fixed gate offset, and $0.820b$ per selected drain. In precharge use the off reference for every row. Individual off slopes lie in $[0.76,0.93]$ fF, so $138\le h'\le170$ fF. Pay a selected drain's residual span for $Q_D-0.820b$. For a high ending on plateau use plateau maximum minus full minimum. For two plateau endpoints use the plateau span. For an off row pay twice the maximum storage error times the maximum absolute drain cross derivative over the intervening storage hull. This covers both endpoints as $b$ moves.
+
+For a selected low, the device computation bounds $I-0.5F_L-0.16F_H$ above by 1.10 mA at all drives and $I-0.5F_L$ below by 0.34 mA on plateau. Here $I$ is current out of the line. Combining the access source and drain cancels the channel contribution in their sum. For each coordinate,
+\[
+ \abs{\int_s^t F}\le\spanq z+0.05+0.005(t-s).
+\]
+Thus the load pays a rate of 0.0033 and the signal loses 0.0025 mA. For the signal pay $0.5(\spanq z_L+0.05)$ once. For load add $0.16(\spanq z_H+0.05)$. The corresponding ceilings are 1.10 and 1.50 fC. A selected high has raw ceiling 0.0001 mA. Above $V-0.11$ pay at most 0.0005 mA of reverse current per selected terminal. Ready drain floors are nonnegative.
+
+For the high comparison alone, use the saved ready-low potential
+$P=a(\min(z_L,c)+A_L)$ with $a\ge0$, $c\ge-K_3$ and the negative low face numbered 3 from zero. Its width is at most $a(c+0.05+K_3)$. Below the clip bound $I-aF_L$, above it bound $I$, and check both at equality. The derivative of the clipped part vanishes almost everywhere on its level set. Charge an additional $0.005a$ for possible history decrease on either branch. This is paid even when already included on the linear branch. Thus $I-P'$ has a usable ceiling, and integration costs the width once. Use raw current for a ready high. The combined rate and width are at most 0.00069 mA and 0.0012 fC per idle cell before widening.
+
+\sect{9 \quad Optional line uncertainty}
+For $0\le w\le0.10$ allow each line-side raw or joint interval $[l,u]$ to become $[l-w|l|,u+w|u|]$. Preserve the charge law, storage proof, noises and control law. The endpoint maps are monotone, so the extreme $w$ suffices with adverse signs. Multiplying an already positive combined ceiling by $1+w$ also safely covers widening before adding a nonnegative rate. This contract requires joint bounds even when terminal currents cancel. It gives no permission to vary separate transistor currents by ten percent.
+
+The checker takes the worst of each field independently. The greatest joint load occurs in the cold band at 1040--1050 mV, while the smallest signal occurs in the hot band at 950--960 mV. The largest ready draw is bounded by 0.001406 mA, with the greatest value in the hot band. No single nominal leakage figure is used.
+\newpage
+
+\tagline{TIMING AND EVIDENCE}
+\sect{10 \quad Last crossings and restart}
+Write $c_0,C_0$ for the lower and upper reference slopes and $B$ for applicable endpoint costs, including 0.10 fC of head noise. Charge 0.01 mA for its rate. Integrate on a last suffix, so a favorable net rate $r$ leaves at most $B-rt$ opposing charge over duration $t$.
+
+\textbf{Guard.} From $d=0.15$ to $0.29$ the full source opposes the load. From $b=V+0.01$ to $V+0.09$ the sink opposes reverse draw. In both cases the net rate is favorable and $B$ is strictly below $0.14c_0$ or $0.08c_0$ respectively. These tests include fall. Storage and lines can be checked together up to a hypothetical first violation.
+
+\textbf{High.} Use the last crossing of $d=0.01$ before an alleged observation at $d\ge0.03$. The keeper exceeds the compensated rate, and $B<0.02c_0$ including the potential widths. Without a crossing the initial tolerance suffices.
+
+\textbf{Low.} Credit one actual low and overpay reverse current on every selected terminal. On plateau with $d\le0.11$ the controller supplies at most 0.060 mA. For a wrong observation $d\le0.07$ after a visit to $0.11$, start at the last visit. Discharge is favorable and $B<0.04c_0$. Without a visit start at 10 ps, at most 90 mV above supply. Net discharge over 140 ps exceeds $B+0.16C_0$ and only increases thereafter.
+
+\textbf{Precharge.} A 10 mV outgoing excursion from either guard requires $0.01c_0$ while restoration is at least $0.09G$. Rate and width tests exclude it. At 16 ps all rows are ready. Set $\lambda=60/C_0$, let $W$ be the total ready endpoint cost and $M_0$ the total absolute ready draw. For either signed total charge relative to the rail subtract $W/2$. Where positive, this shifted quantity is bounded by the signed reference change, hence restored at least at rate $\lambda$ times itself. Its initial positive part is at most $0.30 C_0$. Integrate on its final positive segment, pay back $W$, and sum the last noise windows backwards. For every precharge duration $P\ge50$,
+\[
+ 0.30 C_0 e^{-\lambda(P-16)}+W+M_0/\lambda+
+ \frac{0.10}{1-e^{-10\lambda}} < 0.003c_0 .
+\]
+Use the reciprocal positive Taylor sum through degree 31 for each decay. At 10\% line widening the source margins exceed 0.427 and 0.964 mA respectively, and restart slack exceeds 0.040 fC for either schedule.
+
+\sect{11 \quad Limits and proof boundary}
+Lean checks the conditional 32-face implications and schedule from aggregate caps. Its contact lemma assumes a 350 mV chart bound. The 340.001 mV test is external. Device formulas, arithmetic, record enumeration, history construction, continuous reductions, solution existence and the mapping to Lean hypotheses remain outside Lean. See \texttt{EVIDENCE.md} for the arithmetic assumptions. Results concern this model under fixed conditions. They imply no guarantee for time-varying rails, temperature changes, loaded sensing, wire delay, writes, other geometries, fabrication or yield.
+\end{document}

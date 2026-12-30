@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this package when using its enclosures, proofs or programs."
+type: software
+title: "One read clock for a closed supply and temperature range"
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - SRAM
+  - interval arithmetic
+  - formal verification
+  - charge balance
