@@ -4,11 +4,13 @@
 
 **[Moving supply](moving-supply/README.md)** extends the same 150 ps observation and 50 ps precharge clock to continuous rail motion. Sufficient limits are 0.241 mV/ps up and 0.315 down for locally absolutely continuous traces, or at most 1.50 mV between any two times at most 10 ps apart. The extension has its own storage bound and replay.
 
+**[Fixed write clock](write-clock/README.md)** adds a 160 ps single-bit write over the same fixed window. A 204 ps slot permits writes, reads and idle in any order under the stated model assumptions. The extension is AI-produced and has had no human review.
+
 ## Prior work and contribution
 
 [Steady-state verification](https://doi.org/10.7873/DATE.2013.294), [SRAM reachability under mismatch](https://mason.gmu.edu/~spudukot/Files/TCAD14.pdf) and [timing yield across voltage and temperature](https://arxiv.org/abs/2202.11941) address related questions. The [earlier column certificate](https://github.com/dIHlHIb/sram-hold-charge-certificate/tree/42059ab5d74a48a472661ff6e4058106f830a51f/capacity) treats the lumped circuit at 1 V and 27 °C. Its [companion paper](https://github.com/dIHlHIb/sram-hold-charge-certificate/tree/42059ab5d74a48a472661ff6e4058106f830a51f/paper) also studies two-tap circuits. At that same operating point the [write-cycle and device-margin study](https://github.com/dIHlHIb/sram-write-cycle-device-margins/tree/f958d9c9097e5856738df799c8d2fe1decbb8ebb) treats writing and the sensitivity of read guarantees to wider line-current intervals. Its revised lumped designs already allow 10% line widening.
 
-This extension gives one sufficient read schedule for a lumped 64-cell column over **every fixed supply from 0.950 to 1.050 V and every fixed temperature from 0 to 85 °C**, including endpoints. We keep the earlier lumped loads of 90–110 fF per line plus drain charges and change the clamp and timing. The result covers reads only. The proof uses 170 closed parameter rectangles, two fixed charge references per operating point and a new comparison for restart. We make no priority claim.
+This extension gives one sufficient read schedule for a lumped 64-cell column over **every fixed supply from 0.950 to 1.050 V and every fixed temperature from 0 to 85 °C**, including endpoints. We keep the earlier lumped loads of 90–110 fF per line plus drain charges and change the clamp and timing. The original paper covers reads only. The proof uses 170 closed parameter rectangles, two fixed charge references per operating point and a new comparison for restart. We make no priority claim.
 
 **Scope.** Assume a continuing solution of the specified 45 nm charge law. Keep supply, temperature and all gate offsets (within ±30 mV) fixed for the whole trace. Start within 0.25 mV at the storage nodes and 3 mV on the lines, with word lines off. In every sliding 10 ps, including across reads, the integral of disturbance magnitude is at most 0.05 fC per node and 0.10 fC per line. Lean proves conditional contact and clock implications. The contact lemma assumes a 350 mV low edge. Device arithmetic, the sharper storage bound, continuous dynamics and the link from the data to Lean remain external.
 
@@ -33,7 +35,7 @@ Python 3.10 or newer suffices. Keep assertions enabled. The command has no exter
 
 ## Limits
 
-* The theorem assumes a continuing solution of the specified charge law. It covers repeated reads with fixed mismatch, fixed rails, fixed temperature and persistent sliding budgets. The [separate extension](moving-supply/README.md) covers specified supply motion. Neither result covers changing temperature, delay, resistance along the line, a loaded sense amplifier, writes, manufacturing yield or hardware.
+* The theorem assumes a continuing solution of the specified charge law. It covers repeated reads with fixed mismatch, fixed rails, fixed temperature and persistent sliding budgets. The [separate extension](moving-supply/README.md) covers specified supply motion. The read paper and moving-supply extension exclude writes. The [write proof](write-clock/PROOF.md) uses fixed rails. These results exclude changing temperature, delay, resistance along the line, a loaded sense amplifier, manufacturing yield and hardware guarantees.
 * The extra 10% applies to raw and joint current bounds in the line argument only. The storage law, charge, clamp, budgets and shunts remain fixed.
 * The rapid check trusts the device exports. The optional C++ calculation performs the storage enumeration. The [evidence guide](EVIDENCE.md) lists the exact Lean premises.
 
