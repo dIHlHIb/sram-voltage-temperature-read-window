@@ -99,7 +99,7 @@ def main_band(tmp,t,top,m,root,proposal=None):
         raise
     d=read.reduce(path)
     print('band',t,top,m,'sec',round(time.monotonic()-before,1),
-          {k:format(float(d[k]),'.14g') for k in ('x','y','signal','speed','drift')},flush=True)
+          {k:str(d[k]) for k in ('x','y','signal','speed','drift')},flush=True)
     assert max(d['x'],d['y'])<read.F('.35') and d['speed']<=read.F(m,1000)
     assert d['idleH']<read.F('.12') and d['idleL']<read.F('.08')
     if root!=tmp:shutil.copyfile(path,root/path.name)

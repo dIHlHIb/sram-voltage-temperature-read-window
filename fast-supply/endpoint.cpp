@@ -21,7 +21,7 @@ int main(int argc,char** argv)try{
         }
     require(!first,"no pairs");
     ofstream out(argv[1]);out<<hexfloat;
-    auto put=[&](string k,B v){out<<k<<' '<<v.lo<<' '<<v.hi<<'\n';printf("%s %.10g %.10g\n",k.c_str(),v.lo,v.hi);};
+    auto put=[&](string k,B v){out<<k<<' '<<v.lo<<' '<<v.hi<<'\n';printf("%s %a %a\n",k.c_str(),v.lo,v.hi);};
     put("dd",dd);put("dg",dg);put("ds",ds);
     out.close();require(out.good(),"file");
 }catch(exception& e){printf("FAIL %s\n",e.what());return 1;}

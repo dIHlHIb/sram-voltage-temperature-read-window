@@ -22,6 +22,12 @@ def decay(x):
     for i in range(36,0,-1):a=1+x*a/i
     return 1/a
 
+def minimum_text(x):
+    from decimal import Decimal, ROUND_FLOOR, localcontext
+    with localcontext() as ctx:
+        ctx.prec, ctx.rounding = 10, ROUND_FLOOR
+        return str(Decimal(x.numerator) / x.denominator)
+
 def test(d,U=F('.000241'),W=F('.000231'),M=F('1.5')/1000):
     # All relevant costs piecewise affine in duration; also check the
     # extreme loads and every integer row count against the actual receipts.
@@ -96,8 +102,8 @@ def negative(root):
 
 def verify(root=Path('data')):
     d=summary(root);negative(root)
-    for k,v in d.items():print(k,format(float(v),'.10g'))
-    for k,v in test(d).items():print('exact replay',k,format(float(v),'.10g'))
+    for k,v in d.items():print(k,v)
+    for k,v in test(d).items():print('exact replay',k,minimum_text(v))
     for change in [dict(U=F('.00027')),dict(M=F('.002')),dict(W=F('.00025'))]:
         try: test(d,**change)
         except AssertionError: continue

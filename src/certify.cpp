@@ -76,7 +76,7 @@ void exportLine(Atlas& on,Levels& k,Atlas& off,Levels& ready,Two rest,Two recove
         }
     }
     put("comp",best);put("weight",weight);put("clip",clip);put("burst",burst);
-    printf("comp %.8g w %.0f clip %.0f charge %.7g signal %.6g load %.6g\n",best,weight,clip,burst,j,load);
+    printf("comp %a w %.0f clip %.0f charge %a signal %a load %a\n",best,weight,clip,burst,j,load);
 }
 void run(string path){
   minDrift=100;initialMargin=100;result.clear();

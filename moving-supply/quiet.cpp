@@ -89,7 +89,7 @@ int main(int argc,char** argv)try{
        slope=max(slope,s.speed);stats("refined");
        for(int a:{n-1,n})for(int b:{n-1,n})initial.push_back({s.m[a][b].z[0],s.m[a][b].z[1]});
    }
-   printf("anchor %.8f\n",slope);
+   printf("anchor %a\n",slope);
    B H=mv(57),D=dec(.0065);
    L k{};double margin=10;
    auto init=[&](int a,int r){return a*grid>=-r&& (a+1)*grid<=r;};
@@ -131,7 +131,7 @@ int main(int argc,char** argv)try{
           auto p=faces[i];require(h[i]<=k[i],"order");
           if(p.dot(t->z).hi>=h[i])margin=min(margin,-(p.dot(t->f)+D+(B(k[i])-h[i])).hi);
       }
-      printf("off %d %zu x %d y %d slack %.8g\n",j,a.size(),xm*grid,ym*grid,margin);
+      printf("off %d %zu x %d y %d slack %a\n",j,a.size(),xm*grid,ym*grid,margin);
       require(!a.empty()&&margin>0,"drift");k=h;
    }
    double start=1;
@@ -151,6 +151,6 @@ int main(int argc,char** argv)try{
      }
    }
    put("raw",raw);put("comp",best);put("clip",clip);put("weight",coef);put("width",width);put("slack",margin);
-   printf("cost %.9f %.9f w %d c %d B %.8f\n",raw,best,coef,clip,width.hi);
+   printf("cost %a %a w %d c %d B %a\n",raw,best,coef,clip,width.hi);
    out.close();require(out.good(),"output");
 }catch(exception& e){printf("FAILED %s\n",e.what());return 1;}

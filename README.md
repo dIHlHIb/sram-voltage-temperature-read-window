@@ -35,7 +35,7 @@ From this directory in a clean copy, run
 python3 -B check.py
 ```
 
-Python 3.10 or newer suffices. Keep assertions enabled. The command has no external dependencies or downloads. It checks the saved enclosures as inputs, verifies coverage and all 32-direction level formats, replays five old exclusion chains, computes the extrema and 12 comparisons with exact fractions, and tests five changes that must fail. It prints the exact low-node endpoint in volts. For eight rows and the optional 10% line widening, the worst source and restart margins exceed 0.964 mA and 0.040 fC. See [EVIDENCE.md](EVIDENCE.md) for separate full device regeneration with local model parameters and a clean Lean build.
+Python 3.10 or newer suffices. Keep assertions enabled. The command has no external dependencies or downloads. It checks the saved enclosures as inputs, checks the rectangle filenames and all 32-direction level formats, replays five old exclusion chains, computes the extrema and 12 comparisons with exact fractions, and tests five changes that must fail. The digest binds filenames to saved bytes. The reduction takes each rectangle from its filename. It assumes the interval generator covered that rectangle, since the contents alone do not identify it. The circuit argument is on paper. The check prints the exact low-node endpoint in volts. For eight rows and the optional 10% line widening, the worst source and restart margins exceed 0.964 mA and 0.040 fC. See [EVIDENCE.md](EVIDENCE.md) for separate full device regeneration with local model parameters and a clean Lean build.
 
 ## Limits
 

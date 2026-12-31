@@ -21,7 +21,7 @@ def main():
     print(len(rows),'closed rectangles')
     for key in sorted(d):
         witness=min(i for i,r in rows.items() if r[key]==d[key])
-        print(f'{key:12s} {float(d[key]):.12g}  {witness}')
+        print(f'{key:12s} {d[key]}  {witness}')
     print('Maximum low endpoint in volts, exact:',d['y'])
     assert F('.34') < d['y'] < F('.340001')
     table(d)

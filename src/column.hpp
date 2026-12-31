@@ -1,4 +1,4 @@
-// Adapted from capacity/src at 42059ab5 (MIT, dIHlHIb). See LICENSE.
+// Adapted from capacity/src at 42059ab5 (MIT). See LICENSE.
 #pragma once
 // Adapted from the read certificate. Line ranges translate with the supply.
 namespace spec {
@@ -172,7 +172,7 @@ struct Cell {
         if(on)require(gates.at(cut).first==vdd-50,"plateau range");
         for(auto& t:c.data)for(int i:{0,1})for(auto& p:ports[i][t.index[i]])
             storage=min(storage,(t.slack[i]+p.ss-p.sd.mag()).lo);
-        printf("%s min diagonal slacks storage %.6g line/device %.6g\n",on?"active":"idle",storage,line);
+        printf("%s min diagonal slacks storage %a line/device %a\n",on?"active":"idle",storage,line);
         stats("ports");
         require(storage>0&&line>0,"inverse");
     }
@@ -275,7 +275,7 @@ struct Atlas {
                 }
             }
         }
-        printf("%-10s kept %zu drift_checks %d min_margin %.8g mA x [%.6g,%.6g] y [%.6g,%.6g]\n",label.c_str(),a.size(),contacts,slack,ext[0].lo,ext[0].hi,ext[1].lo,ext[1].hi);
+        printf("%-10s kept %zu drift_checks %d min_margin %a mA x [%a,%a] y [%a,%a]\n",label.c_str(),a.size(),contacts,slack,ext[0].lo,ext[0].hi,ext[1].lo,ext[1].hi);
         require(contacts>0 && slack>0,"missing or non-inward contacts");
         minDrift=min(minDrift,slack);
         return ext;

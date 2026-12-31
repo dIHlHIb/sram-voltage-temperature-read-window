@@ -57,7 +57,7 @@ def collect(root=home/'tables',partial=False):
             a[k]=op(x,a.get(k,x))
     return a
 if __name__=='__main__':
-    for k,v in collect(partial=True).items(): print(k,'%.12g'%float(v))
+    for k,v in collect(partial=True).items(): print(k,v)
 
 # These comparisons export ROUND numbers, including the sign of each support.
 # The Lean numbers are *bounds*, independently checked below and by the kernel.

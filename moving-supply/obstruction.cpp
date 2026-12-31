@@ -24,7 +24,7 @@ int main(int argc,char** argv)try{
   }
   auto a=off.get(),b=on.get();
   ofstream out(argv[1]);out<<hexfloat;
-  auto put=[&](string k,B v){out<<k<<' '<<v.lo<<' '<<v.hi<<'\n';printf("%s %.10g %.10g\n",k.c_str(),v.lo,v.hi);};
+  auto put=[&](string k,B v){out<<k<<' '<<v.lo<<' '<<v.hi<<'\n';printf("%s %a %a\n",k.c_str(),v.lo,v.hi);};
   put("I",a.id);put("dd",a.dd);put("ds",a.ds);put("sel",b.id);put("res",b.res);
   out.close();require(out.good(),"output");
 }catch(exception& e){printf("FAIL %s\n",e.what());return 1;}

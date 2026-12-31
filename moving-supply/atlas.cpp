@@ -130,7 +130,7 @@ struct Table{
                 idle.emplace_back(e.idx/4096,rec(s,off.ports[0][s.index[0]][0],off.ports[1][s.index[1]][0]));
             }
         }
-        printf("AUDIT %d cells %zu slack %.9f speed %.5f x %.6g %.6g y %.6g %.6g sig %.6f load %.6f\n",v,prim.size(),realq(d.slack),speed,d.ext[0].lo,d.ext[0].hi,d.ext[1].lo,d.ext[1].hi,d.signal,d.load);
+        printf("AUDIT %d cells %zu slack %a speed %a x %a %a y %a %a sig %a load %a\n",v,prim.size(),realq(d.slack),speed,d.ext[0].lo,d.ext[0].hi,d.ext[1].lo,d.ext[1].hi,d.signal,d.load);
         require(d.slack>0&&d.checks>0,"drift");
         vector<Leaf>().swap(prim);
         return d;

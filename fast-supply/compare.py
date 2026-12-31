@@ -6,6 +6,12 @@ def exp_bound(x):
     s=F(1)
     for i in range(42,0,-1):s=1+x*s/i
     return 1/s
+def minimum_text(x):
+    from decimal import Decimal, ROUND_FLOOR, localcontext
+    with localcontext() as ctx:
+        ctx.prec, ctx.rounding = 8, ROUND_FLOOR
+        return str(Decimal(x.numerator) / x.denominator)
+
 def checks(d, swing=F('.0255'),slew=F('.002'),w=F('.007')):
     check_caps(d)
     slack={}
@@ -87,8 +93,8 @@ def necessary(off,on):
     assert F('.0054')*lo-err-max(map(abs,on['dg']))*F('.0338')>F('16.9')*(F('.05')-on['I'][0])
 def verify(root):
     d=collect(root)
-    for k,x in sorted(d.items()):print(k,format(float(x),'.12g'))
-    for k,x in checks(d).items():print('slack',k,format(float(x),'.8g'))
+    for k,x in sorted(d.items()):print(k,x)
+    for k,x in checks(d).items():print('slack',k,minimum_text(x))
     necessary(*failures(root))
     for mutation in [dict(swing=F('.027')),dict(w=F('.003')),dict(slew=F('.0025'))]:
         try:checks(d,**mutation)

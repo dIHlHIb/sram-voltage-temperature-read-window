@@ -7,7 +7,7 @@
 | Precharge | Release error | What it costs |
 |---|---:|---|
 | G ≥ 60 mS, as before | below **7 mV** | The next read must accept 7 mV where the [earlier interface](../moving-supply/README.md) promised 3 mV. |
-| G ≥ 60 mS, then ≥ 170 mS in the last 10 ps | below 3 mV | 2.83 times the minimum conductance for 10 ps. |
+| G ≥ 60 mS, then ≥ 170 mS in the last 10 ps | below 3 mV | 17/6 times the minimum conductance for 10 ps. |
 | G ≥ 60 mS, supply slope ≤ 0.50 mV/ps in the last 12 ps | below 3 mV | Fast edges must be kept out of those 12 ps. |
 
 Every read may start from a line error of 7 mV, the first as well as all later ones.
@@ -16,9 +16,9 @@ Every read may start from a line error of 7 mV, the first as well as all later o
 
 | Claim | Earlier | Here | With the release error |
 |---|---:|---:|---|
-| Slope up, swing ≤ 25.5 mV per read | 0.241 mV/ps | 2 mV/ps (8.3×) | 7 mV instead of 3 mV, or one of the other two prices |
-| Slope down, swing ≤ 25.5 mV per read | 0.315 mV/ps | 2 mV/ps (6.3×) | the same |
-| Slope up / down, swing ≤ 25.5 mV per read | 0.241 / 0.315 mV/ps | 0.50 mV/ps (2.1× / 1.6×) | **3 mV kept**, G ≥ 60 mS, edges anywhere |
+| Slope up, swing ≤ 25.5 mV per read | 0.241 mV/ps | 2 mV/ps (≥ 8.29×) | 7 mV instead of 3 mV, or one of the other two prices |
+| Slope down, swing ≤ 25.5 mV per read | 0.315 mV/ps | 2 mV/ps (≥ 6.3×) | the same |
+| Slope up / down, swing ≤ 25.5 mV per read | 0.241 / 0.315 mV/ps | 0.50 mV/ps (≥ 2.07× / ≥ 1.58×) | **3 mV kept**, G ≥ 60 mS, edges anywhere |
 | Motion in any 10 ps | 1.50 mV | 20 mV (13×) | 7 mV instead of 3 mV, or one of the other two prices |
 
 With the earlier interface unchanged (3 mV, G = 60 mS, edges anywhere) large fast steps are not merely unproved but impossible in this model: a fall of 3.40 mV in 1.70 ps, or of 7.30 mV in 7.30 ps, just before release already leaves more than 3 mV.
@@ -61,5 +61,5 @@ The proof, programs and text were produced with heavy use of AI systems. A secon
 
 * It is a statement about a stated 45 nm charge model, not about silicon. Sensing is ideal and unloaded, the clamp follows the supply instantly, and wires have no resistance or delay.
 * The area, peak current and switching injection of a precharge boost are not modelled.
-* The largest storage bound ends 10⁻¹³ V below 350 mV, on an edge of the calculation grid. The strict inequality holds, but there is no spare margin in it.
+* The largest storage bound ends less than 10⁻¹³ V below 350 mV, on an edge of the calculation grid. The strict inequality holds, but there is no spare margin in it.
 * Simulations are evidence only. No search here shows that a worst case was found.

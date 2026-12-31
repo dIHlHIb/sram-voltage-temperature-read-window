@@ -59,7 +59,7 @@ void finish(Tables& tab,vector<Data>& receipts,vector<L>& levels,string file){
      }
      Data check;check.lower=b;check.upper=k;
      for(auto& a:group)check.audit(a);
-     printf("stage %d active %zu slack %.7g axes %.4g %.4g %.4g %.4g\n",r,group.size(),realq(check.slack),realq(b[0]),realq(b[1]),realq(b[2]),realq(b[3]));
+     printf("stage %d active %zu slack %a axes %a %a %a %a\n",r,group.size(),realq(check.slack),realq(b[0]),realq(b[1]),realq(b[2]),realq(b[3]));
      require(check.checks&&check.slack>0,"off drift");
      worst=min(worst,check.slack);k=b;
    }
@@ -95,7 +95,7 @@ void finish(Tables& tab,vector<Data>& receipts,vector<L>& levels,string file){
              put(key+"V",v);put(key+"I",a.id);put(key+"dd",a.dd);put(key+"ds",a.ds);
           }
       }
-      printf("bound D %.5g %.5g d %.5g %.5g idle low %.5g..%.5g I %.6g\n",u[0].mag(),u[1].mag(),b[0].mag(),b[1].mag(),rest.ext[1].lo,rest.ext[1].hi,idleBounds(t.off,1,rest.ext[1]).id.hi);
+      printf("bound D %a %a d %a %a idle low %a..%a I %a\n",u[0].mag(),u[1].mag(),b[0].mag(),b[1].mag(),rest.ext[1].lo,rest.ext[1].hi,idleBounds(t.off,1,rest.ext[1]).id.hi);
    }
    double best=1;int weight=0;
    // Linear compensation at all ready states, no clip or rail-dependent change.
@@ -110,6 +110,6 @@ void finish(Tables& tab,vector<Data>& receipts,vector<L>& levels,string file){
    }
    require(ready.size()>0&&best<1,"comp");
    put("comp",best);put("weight",weight);
-   printf("COMP %.9g weight %d\n",best,weight);
+   printf("COMP %a weight %d\n",best,weight);
    out.close();require(out.good(),"export");
 }

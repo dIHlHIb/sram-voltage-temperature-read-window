@@ -16,7 +16,7 @@ int main(int argc,char** argv)try{
             a.push(accessBox(z));
         }
     ofstream out(argv[1]);out<<hexfloat;
-    auto put=[&](string k,B v){out<<k<<' '<<v.lo<<' '<<v.hi<<'\n';printf("%s %.10g %.10g\n",k.c_str(),v.lo,v.hi);};
+    auto put=[&](string k,B v){out<<k<<' '<<v.lo<<' '<<v.hi<<'\n';printf("%s %a %a\n",k.c_str(),v.lo,v.hi);};
     auto p=a.get();
     put("dd",p.dd);put("dg",dg);put("ds",p.ds);put("I",p.id);
     out.close();require(out.good(),"output");

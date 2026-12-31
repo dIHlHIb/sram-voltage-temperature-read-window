@@ -120,4 +120,4 @@ def summary(root=Path('data'),full=True):
                 agg[k]=best(agg.get(k,v),v)
     return agg
 if __name__=='__main__':
-    for k,v in summary(full=False).items(): print(k,'%.10g'%float(v))
+    for k,v in summary(full=False).items(): print(k,v)

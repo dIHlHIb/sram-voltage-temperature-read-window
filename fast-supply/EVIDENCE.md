@@ -21,7 +21,7 @@ Outside Lean are the interval device calculation, the completeness of its enumer
 
 Other endpoints are exact hexadecimal binary64 numbers. Face order is that of [read.py](../moving-supply/read.py).
 
-The highest low-node endpoint is `0x1.6666666665f5dp-2` V at 75–80 °C. As an exact fraction it is below 7/20 by 9.99978·10⁻¹⁴. The grid edge there was moved down by 10⁻¹³ V. The tile above it grew by the same amount, and device bins overlap by 10⁻¹¹ V, so no voltage is left uncovered.
+The highest low-node endpoint is `0x1.6666666665f5dp-2` V at 75–80 °C. As an exact fraction it is below 7/20 by 9007/90071992547409920. The grid edge there was moved down by 10⁻¹³ V. The tile above it grew by the same amount, and device bins overlap by 10⁻¹¹ V, so no voltage is left uncovered.
 
 ## Simulations
 
