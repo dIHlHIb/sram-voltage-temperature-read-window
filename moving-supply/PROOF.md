@@ -461,7 +461,7 @@ The three temperature sweeps cover 408 cases, temperatures 0,27,85 °C,
 loads 90,110, k=1,8, both signs, ramps and continuous step surrogates
 and sinusoidal forcing of 10–600 ps period. A separate period search
 near a failing response gives a 100 mV peak-to-peak sinusoid of
-period about 767 ps failing high around 0.410 mV/ps peak slew.
+period about 766 ps failing high around 0.410 mV/ps peak slew.
 The law has no package inductance. These are forced ripple responses,
 with no assertion of a physical resonance frequency.
 The initial search in probe.py includes a downward
@@ -543,6 +543,6 @@ The optional numerical search writes six temporary outputs and prints
 its search brackets. The combined SHA-256 on the reference arm64 build
 in order of the 0, 27 and 85 °C sweeps, initial search, pulse search
 and precharge fall is
-`5c845d32c6825c0552ba68ce3a5d373232174a18e957fe983aaf289111d8502e`
+`2a12b7386afaa7f53111228754b522bb24d013dbe1b58b8b69403e42dee1d3ca`
 using the same basename and body convention. Platform differences in
 these floating-point searches have no role in the certificate.

@@ -1,0 +1,12 @@
+old_up_1 coarse bracket 4.607544 4.610352 rechecked 4.577544 4.640352
+old_down_1 coarse bracket 5.677246 5.680054 rechecked 5.647246 5.710054
+old_up_2 coarse bracket 2.83374 2.835083 rechecked 2.80374 2.865083
+old_down_2 coarse bracket 3.113037 3.11438 rechecked 3.083037 3.14438
+high_2 coarse bracket 29.980957 29.983521 rechecked 29.950957 30.013521
+high_1 coarse bracket 34.521606 34.526367 rechecked 34.491606 34.556367
+low_step coarse bracket 44.51416 44.520264 rechecked 44.48416 44.550264
+slew_up coarse bracket 2.350464 2.35083 rechecked 2.347464 2.35383
+slew_down coarse bracket 2.410522 2.410889 rechecked 2.407522 2.413889
+boost_up coarse bracket 2.450073 2.450439 rechecked 2.447073 2.453439
+boost_down coarse bracket 2.504639 2.505005 rechecked 2.501639 2.508005
+108 in-class trials high 26.13579886 low 111.56919357 restart 6.16850196 storage 235.28753375 guard_excess -77.31444526

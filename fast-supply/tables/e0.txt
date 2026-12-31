@@ -1,0 +1,3 @@
+dd 0x1.92cc9782523e4p-1 0x1.fab682bfc9b5dp-1
+dg -0x1.b944c47fae305p-2 -0x1.f3fd10f074ff4p-3
+ds -0x1.1a78678bc36a8p-26 0x1.1048c94d8e0b3p-12

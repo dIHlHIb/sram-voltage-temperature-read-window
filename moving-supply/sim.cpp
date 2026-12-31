@@ -33,7 +33,7 @@ struct Run {
      }
    };
    for(int j=0;j<4;j++){
-     r.c[j][j]=.2;r.q[j]=.2*x[j];
+     r.c[j][j]+=.2;r.q[j]+=.2*x[j]; // add: node j may already hold gate charge of its partner
      for(int p:{0,1})add(p,j,j^1,-1,x[j^1]+(j<2?0.:gate),1);
      add(0,4+((j&1)^(same?0:j>>1)),-1,j,(j<2?w:gate),j<2?k:64-k);
    }

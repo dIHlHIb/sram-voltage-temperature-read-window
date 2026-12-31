@@ -4,6 +4,8 @@
 
 **[Moving supply](moving-supply/README.md)** extends the same 150 ps observation and 50 ps precharge clock to continuous rail motion. Sufficient limits are 0.241 mV/ps up and 0.315 down for locally absolutely continuous traces, or at most 1.50 mV between any two times at most 10 ps apart. The extension has its own storage bound and replay.
 
+**[Fast supply motion](fast-supply/README.md)** lets the supply move by up to 25.5 mV peak to peak during each read at up to 2 mV/ps in either direction, on the same read and precharge clock. The price is the line error at the next release: 7 mV instead of 3 mV, or a stronger or quieter end of the precharge. The extension is AI-produced and has had no human review.
+
 **[Fixed write clock](write-clock/README.md)** adds a 160 ps single-bit write over the same fixed window. A 204 ps slot permits writes, reads and idle in any order under the stated model assumptions. The extension is AI-produced and has had no human review.
 
 ## Prior work and contribution

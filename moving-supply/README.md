@@ -28,6 +28,11 @@ selected low. Restart error is below 3 mV.
 
 These limits need not be sharp. The obstruction traces force at least
 one required condition to fail. The simulations use different traces.
+**Correction, 31 December 2026:** the first version of [sim.cpp](sim.cpp)
+overwrote, at each low storage node, the gate charge of the opposite
+inverter; with that charge restored all searches were repeated, every
+crossing in this table is unchanged at the printed precision, and no
+proved statement used the simulator.
 See the [proof](PROOF.md) for the more general mixed rule, all hypotheses
 and the scope of the checks. No solution existence or chip guarantee is claimed.
 
